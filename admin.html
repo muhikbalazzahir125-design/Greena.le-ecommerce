@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f0e7">
+  <title>Admin Studio — Greena.le</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/store.js" defer></script><script src="js/admin.js" defer></script>
+</head>
+<body class="admin-body">
+  <header class="admin-header"><a class="brand" href="index.html"><span class="brand-mark">g.</span><span>greena<span class="brand-dot">.</span>le</span></a><div><span class="admin-label">ADMIN STUDIO</span><a class="text-link" href="index.html">View storefront ↗</a></div></header>
+  <main class="admin-main">
+    <section class="login-panel" id="login-panel">
+      <p class="eyebrow"><span class="eyebrow-line"></span> GREENA.LE / BACK OFFICE</p>
+      <h1>Welcome<br><em>back.</em></h1><p class="muted">Sign in to manage your products and journal.</p>
+      <form id="login-form" class="admin-form">
+        <label for="username">Username</label><input id="username" name="username" autocomplete="username" required value="admin">
+        <label for="password">Password</label><input id="password" name="password" type="password" autocomplete="current-password" required value="greena123">
+        <button class="button full-button" type="submit">Enter admin studio <span>↗</span></button>
+        <p class="form-hint">Demo credentials: <strong>admin</strong> / <strong>greena123</strong></p>
+      </form>
+      <div class="security-note"><strong>Demonstration login only.</strong> Authentication is client-side and is not secure for production use. Do not enter real or sensitive credentials.</div>
+    </section>
+
+    <section class="dashboard hidden" id="dashboard">
+      <div class="dashboard-heading"><div><p class="eyebrow"><span class="eyebrow-line"></span> YOUR STORE, YOUR STORY</p><h1>Admin <em>studio.</em></h1><p class="muted">Manage the content that appears on your public storefront.</p></div><button class="button button-outline" id="logout-button" type="button">Log out ↗</button></div>
+      <div class="dashboard-stats"><article><span>PRODUCTS</span><strong id="product-count">0</strong></article><article><span>JOURNAL POSTS</span><strong id="post-count">0</strong></article><article><span>STORAGE</span><strong>LOCAL</strong></article></div>
+      <div class="admin-tabs" role="tablist" aria-label="Content management"><button class="tab-button active" data-tab="products" role="tab" aria-selected="true">Products</button><button class="tab-button" data-tab="posts" role="tab" aria-selected="false">Microblog</button></div>
+      <section class="manager-panel" id="products-panel">
+        <div class="manager-heading"><div><p class="section-kicker">CATALOGUE</p><h2>Products</h2></div><button class="button" id="add-product" type="button">＋ Add product</button></div>
+        <div id="products-admin-list" class="admin-list"></div>
+      </section>
+      <section class="manager-panel hidden" id="posts-panel">
+        <div class="manager-heading"><div><p class="section-kicker">EDITORIAL</p><h2>Microblog</h2></div><button class="button" id="add-post" type="button">＋ Add article</button></div>
+        <div id="posts-admin-list" class="admin-list"></div>
+      </section>
+      <p class="storage-note">Changes are saved in this browser's localStorage only. They are not synced to other devices or visitors.</p>
+    </section>
+  </main>
+
+  <dialog id="editor-dialog" class="editor-dialog">
+    <form id="editor-form" method="dialog" class="editor-form">
+      <div class="dialog-heading"><div><p class="section-kicker" id="editor-kicker">CONTENT EDITOR</p><h2 id="editor-title">Add item</h2></div><button class="icon-button" type="button" id="close-dialog" aria-label="Close">×</button></div>
+      <input type="hidden" id="item-id">
+      <div id="product-fields">
+        <label for="item-name">Product name</label><input id="item-name" maxlength="70">
+        <label for="item-price">Price (IDR)</label><input id="item-price" type="number" min="0" step="500" placeholder="35000">
+        <label for="item-description">Description</label><textarea id="item-description" rows="3" maxlength="220"></textarea>
+        <label for="item-category">Category</label><input id="item-category" maxlength="40" placeholder="BOTANICAL CARE">
+        <label for="item-tone">Visual theme</label><select id="item-tone"><option value="sage">Sage</option><option value="clay">Clay</option><option value="cream">Cream</option><option value="olive">Olive</option></select>
+      </div>
+      <div id="post-fields" class="hidden">
+        <label for="post-title">Article title</label><input id="post-title" maxlength="90">
+        <label for="post-category">Category</label><input id="post-category" maxlength="40" placeholder="SLOW LIVING">
+        <label for="post-excerpt">Short excerpt</label><textarea id="post-excerpt" rows="4" maxlength="240"></textarea>
+      </div>
+      <p class="editor-error" id="editor-error" role="alert"></p>
+      <div class="dialog-actions"><button class="button button-outline" type="button" id="cancel-editor">Cancel</button><button class="button" type="submit" id="save-item">Save changes ↗</button></div>
+    </form>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
